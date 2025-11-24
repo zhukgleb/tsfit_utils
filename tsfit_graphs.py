@@ -10,6 +10,7 @@ from tsfit_utils import clean_pd
 import scienceplots
 from scipy.stats import norm
 from teff import teff_analysis
+from vmic import mean_vmic
 
 
 def weighted_kde(x, weights, x_grid, bandwidth=0.1):
@@ -462,34 +463,31 @@ if __name__ == "__main__":
     print(f"TSFitPy output from config: {tsfit_output}")
     tsfit_output = Path(tsfit_output)
 
-    # out_1 = "Fe1_4900_0.0"
-    out_1 = Path("05113_H1")
-    # out_1 = Path("2025-06-06-23-21-05_0.34917075887731897_LTE_Fe_1D")
-    out_2 = Path("2025-05-26-20-37-58_0.8075572190850129_LTE_Fe_1D")
-    out_1 = Path("05113_teff_testlog")
-    out_1 = Path("05113_teff_large")
+    # out_1 = Path("irasz_teff_dispersion")
+    out_1 = Path("iras07430_vmic")
 
-    r = "Fe_H"
+    r = "Ni_Fe"
 
     pd_data_1 = get_model_data(tsfit_output / out_1)
     m = Model(tsfit_output / out_1)
     data = m.model_data
-    teff_analysis(data)
+    # teff_analysis(data)
     # pd_data_2 = get_model_data(tsfit_output / out_2)
     # line_combiner(spectrum, c_linemask)
 
     # pd_data_1 = clean_pd(pd_data_1, True, True)
-    # pd_data_2 = clean_pd(pd_data_2, True, True)
 
     # velocity_dispersion(pd_data_1, r)
     # energy_dispersion(pd_data_1, ratio="C_Fe", path2vald="C1data", element_name="'C 1'")
     # wavelenght_group(pd_data_1, r)
 
-    # plot_metall(pd_data_2, ratio=r)
+    # plot_metall(pd_data_1, ratio=r)
     # plot_metallVS(pd_data_1, pd_data_2, r)
     # plot_metall_KDE(pd_data_1, r)
     # plot_metall_KDE(pd_data_2, r)
 
-    # teff_analysis(pd_data_1, object="IRAS Z02229+6208", save=False)
+    # teff_analysis(data, object="IRAS Z02229+6208", save=False)
+    print(data)
+    mean_vmic(data)
     # plot_ion_balance(pd_data_2)
     # hist_estimation(pd_data_2, 30)
