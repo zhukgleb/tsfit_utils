@@ -100,7 +100,7 @@ def teff_analysis(pd_data: pd.DataFrame | list, save=False, object="star"):
                 axes[x].set_xlabel("Wavelength")
                 axes[x].set_ylabel("Teff")
                 axes[x].set_title(
-                    f"Teff={model_data[x][0]}, log g={model_data[x][1]}, [Fe/H]={model_data[x][2]}"
+                    f"log g={model_data[x][1]}, [Fe/H]={model_data[x][2]}"
                 )
                 axes[x].grid(True, alpha=0.3)
                 axes[x].legend(loc="upper right")
