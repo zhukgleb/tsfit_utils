@@ -12,9 +12,7 @@ class Model:
         self.path2output = self.path2model / "output"
         self.path2fit = self.path2model / "fitlist.txt"
         self.clear = clear
-        self._model_anal()
-
-
+        self._model_init()
 
     def _read_and_parse_file(self, file_path: Path) -> pd.DataFrame:
         with open(file_path, "r") as f:
@@ -33,6 +31,7 @@ class Model:
         data_rows = data[1:]
 
         filtered_data = [row for row in data_rows if len(row) == num_columns]
+        print(len(filtered_data))
 
         return pd.DataFrame(filtered_data, columns=header)
 
@@ -41,8 +40,10 @@ class Model:
         full_data = self._read_and_parse_file(self.path2output)
         if self.clear:
             full_data["chi_squared"] = pd.to_numeric(full_data["chi_squared"])
-            full_data = full_data.loc[(full_data["flag_error"] == "00000000") & (full_data["chi_squared"] < 10)]
-            
+            full_data = full_data.loc[
+                (full_data["flag_error"] == "00000000")
+                & (full_data["chi_squared"] < 10)
+            ]
 
         if self.spectra_num > 1:
             print("output file is compicated")
@@ -65,8 +66,13 @@ class Model:
 
             models_data = []
             for params in range(len(data_cube)):
-                models_data.append([self.spectra_teff[params], self.spectra_logg[params], self.spectra_feh[params]])
-                
+                models_data.append(
+                    [
+                        self.spectra_teff[params],
+                        self.spectra_logg[params],
+                        self.spectra_feh[params],
+                    ]
+                )
 
             return [data_cube, self.spectra_names, models_data]
         else:
@@ -78,7 +84,7 @@ class Model:
         return self._read_and_parse_file(self.path2fit)
 
     # cursed.. may be keywords are good idea
-    def _model_anal(self) -> None:
+    def _model_init(self) -> None:
         fitlist = self.fitlist_data
         self.spectra_names = fitlist.values[:, 0]
         self.spectra_num = int(len(self.spectra_names))
@@ -91,6 +97,7 @@ class Model:
 
 
 if __name__ == "__main__":
-    data_path = "/home/epsilon/TSFitPy/output_files/05113_teff/"
-    m = Model(data_path)
+    from list_cleaner import model_path
+
+    m = Model(model_path())
     d = m.model_data
