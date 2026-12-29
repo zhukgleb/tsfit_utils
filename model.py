@@ -11,8 +11,18 @@ class Model:
         )
         self.path2output = self.path2model / "output"
         self.path2fit = self.path2model / "fitlist.txt"
+        print(self.path2fit)
         self.clear = clear
-        self._model_init()
+        fitlist = self.fitlist_data
+        self.spectra_names = fitlist[:, 0]
+        print(self.spectra_names)
+        self.spectra_num = int(len(self.spectra_names))
+        self.spectra_teff = fitlist[:, 2]
+        self.spectra_logg = fitlist[:, 3]
+        try:
+            self.spectra_feh = fitlist[:, 4]
+        except IndexError:
+            self.spectra_feh = [0 for x in self.spectra_names]
 
     def _read_and_parse_file(self, file_path: Path) -> pd.DataFrame:
         with open(file_path, "r") as f:
@@ -80,20 +90,16 @@ class Model:
             return full_data
 
     @property
-    def fitlist_data(self) -> pd.DataFrame:
-        return self._read_and_parse_file(self.path2fit)
+    def fitlist_data(self) -> np.ndarray:
+        return np.genfromtxt(self.path2fit, dtype=str)
+        # return self._read_and_parse_file(self.path2fit)
 
-    # cursed.. may be keywords are good idea
-    def _model_init(self) -> None:
-        fitlist = self.fitlist_data
-        self.spectra_names = fitlist.values[:, 0]
-        self.spectra_num = int(len(self.spectra_names))
-        self.spectra_teff = fitlist.values[:, 2]
-        self.spectra_logg = fitlist.values[:, 3]
-        try:
-            self.spectra_feh = fitlist.values[:, 4]
-        except IndexError:
-            self.spectra_feh = [0 for x in self.spectra_names]
+    # self.spectra_teff = fitlist.values[:, 2]
+    # self.spectra_logg = fitlist.values[:, 3]
+    # try:
+    #    self.spectra_feh = fitlist.values[:, 4]
+    # except IndexError:
+    #    self.spectra_feh = [0 for x in self.spectra_names]
 
 
 if __name__ == "__main__":
