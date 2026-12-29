@@ -11,11 +11,9 @@ class Model:
         )
         self.path2output = self.path2model / "output"
         self.path2fit = self.path2model / "fitlist.txt"
-        print(self.path2fit)
         self.clear = clear
         fitlist = self.fitlist_data
         self.spectra_names = fitlist[:, 0]
-        print(self.spectra_names)
         self.spectra_num = int(len(self.spectra_names))
         self.spectra_teff = fitlist[:, 2]
         self.spectra_logg = fitlist[:, 3]
@@ -41,7 +39,6 @@ class Model:
         data_rows = data[1:]
 
         filtered_data = [row for row in data_rows if len(row) == num_columns]
-        print(len(filtered_data))
 
         return pd.DataFrame(filtered_data, columns=header)
 
@@ -99,4 +96,4 @@ if __name__ == "__main__":
 
     m = Model(model_path())
     d = m.model_data
-    print(d)
+    print(d[0][1])
