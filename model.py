@@ -92,14 +92,6 @@ class Model:
     @property
     def fitlist_data(self) -> np.ndarray:
         return np.genfromtxt(self.path2fit, dtype=str)
-        # return self._read_and_parse_file(self.path2fit)
-
-    # self.spectra_teff = fitlist.values[:, 2]
-    # self.spectra_logg = fitlist.values[:, 3]
-    # try:
-    #    self.spectra_feh = fitlist.values[:, 4]
-    # except IndexError:
-    #    self.spectra_feh = [0 for x in self.spectra_names]
 
 
 if __name__ == "__main__":
@@ -107,3 +99,4 @@ if __name__ == "__main__":
 
     m = Model(model_path())
     d = m.model_data
+    print(d)
