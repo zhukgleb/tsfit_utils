@@ -1,0 +1,63 @@
+from pathlib import Path
+from model import Model
+from list_cleaner import model_path
+import pandas as pd
+import numpy as np
+
+
+def lbl_analysis(model: pd.DataFrame | list, plot=False, save=False):
+    # multi-fit scenario
+    if type(model) == list:
+        spectra_list = model[1]
+        m = model[0]
+        all_ratio = [
+            "Fe_H",
+            "Al_Fe",
+            "Ba_Fe",
+            "Ca_Fe",
+            "Co_Fe",
+            "Cr_Fe",
+            "Eu_Fe",
+            "H_Fe",
+            "Li_Fe",
+            "Mg_Fe",
+            "Na_Fe",
+            "Ni_Fe",
+            "O_Fe",
+            "Si_Fe",
+            "Sr_Fe",
+            "Ti_Fe",
+            "Y_Fe",
+        ]
+        columns = m[0].columns
+        include_ratio = []
+        # which ration include into model?
+        for i in range(len(columns)):
+            try:
+                all_ratio.index(columns[i])
+                include_ratio.append(columns[i])
+            except ValueError:
+                pass
+
+        print(list(columns))
+        for i in range(len(m)):
+            print(np.mean(m[i]["Fe_H"].to_numpy(float)))
+
+
+def teff_analysis(model: pd.DataFrame):
+    pass
+
+
+def logg_analysis(model: pd.DataFrame):
+    pass
+
+
+def mols_analysis(model: pd.DataFrame):
+    pass
+
+
+if __name__ == "__main__":
+    m = Model(model_path())
+    d = m.model_data
+    # print(d[0][1])
+    lbl_analysis(d)
