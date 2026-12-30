@@ -13,14 +13,25 @@ class Model:
         self.path2fit = self.path2model / "fitlist.txt"
         self.clear = clear
         fitlist = self.fitlist_data
-        self.spectra_names = fitlist[:, 0]
-        self.spectra_num = int(len(self.spectra_names))
-        self.spectra_teff = fitlist[:, 2]
-        self.spectra_logg = fitlist[:, 3]
-        try:
-            self.spectra_feh = fitlist[:, 4]
-        except IndexError:
-            self.spectra_feh = [0 for x in self.spectra_names]
+        if fitlist.ndim != 1:
+            self.spectra_names = fitlist[:, 0]
+            self.spectra_teff = fitlist[:, 2]
+            self.spectra_logg = fitlist[:, 3]
+            try:
+                self.spectra_feh = fitlist[:, 4]
+            except IndexError:
+                self.spectra_feh = [0 for x in self.spectra_names]
+
+        else:
+            self.spectra_names = fitlist[0]
+            self.spectra_teff = fitlist[2]
+            self.spectra_logg = fitlist[3]
+            self.spectra_feh = fitlist[4]
+
+        if type(self.spectra_names) == np.ndarray:
+            self.spectra_num = int(len(self.spectra_names))
+        else:
+            self.spectra_num = 1
 
     def _read_and_parse_file(self, file_path: Path) -> pd.DataFrame:
         with open(file_path, "r") as f:
@@ -83,7 +94,7 @@ class Model:
 
             return [data_cube, self.spectra_names, models_data]
         else:
-            print("file is simple")
+            print("output file is simple")
             return full_data
 
     @property

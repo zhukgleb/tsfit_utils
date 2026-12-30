@@ -6,29 +6,30 @@ import numpy as np
 
 
 def lbl_analysis(model: pd.DataFrame | list, plot=False, save=False):
+    all_ratio = [
+        "Fe_H",
+        "Al_Fe",
+        "Ba_Fe",
+        "Ca_Fe",
+        "Co_Fe",
+        "Cr_Fe",
+        "Eu_Fe",
+        "H_Fe",
+        "Li_Fe",
+        "Mg_Fe",
+        "Na_Fe",
+        "Ni_Fe",
+        "O_Fe",
+        "Si_Fe",
+        "Sr_Fe",
+        "Ti_Fe",
+        "Y_Fe",
+    ]
+
     # multi-fit scenario
     if type(model) == list:
         spectra_list = model[1]
         m = model[0]
-        all_ratio = [
-            "Fe_H",
-            "Al_Fe",
-            "Ba_Fe",
-            "Ca_Fe",
-            "Co_Fe",
-            "Cr_Fe",
-            "Eu_Fe",
-            "H_Fe",
-            "Li_Fe",
-            "Mg_Fe",
-            "Na_Fe",
-            "Ni_Fe",
-            "O_Fe",
-            "Si_Fe",
-            "Sr_Fe",
-            "Ti_Fe",
-            "Y_Fe",
-        ]
         columns = m[0].columns
         include_ratio = []
         # which ration include into model?
@@ -43,6 +44,19 @@ def lbl_analysis(model: pd.DataFrame | list, plot=False, save=False):
             for ratio in include_ratio:
                 print(f"ratio {ratio} : {np.mean(m[i][ratio].to_numpy(float))}")
             print(f"{'-' * 20}")
+
+    elif type(model) == pd.DataFrame:
+        include_ratio = []
+        columns = model.columns
+        for i in range(len(columns)):
+            try:
+                all_ratio.index(columns[i])
+                include_ratio.append(columns[i])
+            except ValueError:
+                pass
+
+        for ratio in include_ratio:
+            print(f"ratio {ratio} : {np.mean(model[ratio].to_numpy(float))}")
 
 
 def teff_analysis(model: pd.DataFrame):
