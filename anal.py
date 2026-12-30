@@ -39,9 +39,10 @@ def lbl_analysis(model: pd.DataFrame | list, plot=False, save=False):
             except ValueError:
                 pass
 
-        print(list(columns))
         for i in range(len(m)):
-            print(np.mean(m[i]["Fe_H"].to_numpy(float)))
+            for ratio in include_ratio:
+                print(f"ratio {ratio} : {np.mean(m[i][ratio].to_numpy(float))}")
+            print(f"{'-' * 20}")
 
 
 def teff_analysis(model: pd.DataFrame):
