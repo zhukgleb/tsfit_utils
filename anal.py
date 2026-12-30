@@ -4,6 +4,7 @@ from list_cleaner import model_path
 import pandas as pd
 import numpy as np
 from collections import defaultdict
+from graphs import simple_lbl_graph, three_d_lbl_graph
 
 
 def lbl_analysis(model: pd.DataFrame | list, plot=False, save=False):
@@ -66,6 +67,15 @@ def lbl_analysis(model: pd.DataFrame | list, plot=False, save=False):
             mean_r = np.mean(model[ratio].to_numpy(float))
             result_dic[ratio] = mean_r
             print(f"ratio {ratio} : {mean_r}")
+
+        spectra_name = model["specname"][0]
+        simple_lbl_graph(
+            model[ratio].to_numpy(float),
+            model["chi_squared"].to_numpy(float),
+            ratio,
+            spectra_name,
+        )
+    #        def simple_lbl_graph(metallicity, chi, ratio, spectra_name, save=False):
 
     print(result_dic.items())
 
