@@ -3,6 +3,7 @@ from model import Model
 from list_cleaner import model_path
 import pandas as pd
 import numpy as np
+from collections import defaultdict
 
 
 def lbl_analysis(model: pd.DataFrame | list, plot=False, save=False):
@@ -26,6 +27,8 @@ def lbl_analysis(model: pd.DataFrame | list, plot=False, save=False):
         "Y_Fe",
     ]
 
+    result_dic = defaultdict(dict)
+
     # multi-fit scenario
     if type(model) == list:
         spectra_list = model[1]
@@ -41,10 +44,14 @@ def lbl_analysis(model: pd.DataFrame | list, plot=False, save=False):
                 pass
 
         for i in range(len(m)):
+            print(f"spectra {spectra_list[i]}")
             for ratio in include_ratio:
-                print(f"ratio {ratio} : {np.mean(m[i][ratio].to_numpy(float))}")
+                mean_r = np.mean(m[i][ratio].to_numpy(float))
+                result_dic[str(spectra_list[i])][ratio] = mean_r
+                print(f"ratio {ratio} : {mean_r}")
             print(f"{'-' * 20}")
 
+    # one spectrum fit scenario
     elif type(model) == pd.DataFrame:
         include_ratio = []
         columns = model.columns
@@ -56,7 +63,11 @@ def lbl_analysis(model: pd.DataFrame | list, plot=False, save=False):
                 pass
 
         for ratio in include_ratio:
-            print(f"ratio {ratio} : {np.mean(model[ratio].to_numpy(float))}")
+            mean_r = np.mean(model[ratio].to_numpy(float))
+            result_dic[ratio] = mean_r
+            print(f"ratio {ratio} : {mean_r}")
+
+    print(result_dic.items())
 
 
 def teff_analysis(model: pd.DataFrame):
