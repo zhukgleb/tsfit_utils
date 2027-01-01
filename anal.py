@@ -52,6 +52,8 @@ def lbl_analysis(model: pd.DataFrame | list, plot=False, save=False):
                 print(f"ratio {ratio} : {mean_r}")
             print(f"{'-' * 20}")
 
+        three_d_lbl_graph(m, ratio, spectra_list, save)
+
     # one spectrum fit scenario
     elif type(model) == pd.DataFrame:
         include_ratio = []
@@ -75,7 +77,6 @@ def lbl_analysis(model: pd.DataFrame | list, plot=False, save=False):
             ratio,
             spectra_name,
         )
-    #        def simple_lbl_graph(metallicity, chi, ratio, spectra_name, save=False):
 
     print(result_dic.items())
 
@@ -96,4 +97,4 @@ if __name__ == "__main__":
     m = Model(model_path())
     d = m.model_data
     # print(d[0][1])
-    lbl_analysis(d)
+    lbl_analysis(d, save=False)
